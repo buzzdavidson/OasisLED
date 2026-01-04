@@ -1,9 +1,16 @@
-/******************************************************************                                                LED Driver implementation for Oasis TOFD-5465GGH-B 4-Digit LED                                                    displays.  The display is based upon the PTC PT6961 LED driver IC.                                                Since the driver was built based upon the IC datasheet, it should                                                 be applicable to any other displays based upon the PT6961.                                                        
- Written by Steve Davidson (buzzdavidson)                                                                            
- Licensed under terms of BSD license; check license.txt for more
- information.                                                                                                     
+/****************************************************************** 
+ LED Driver implementation for Oasis TOFD-5465GGH-B 4-Digit LED 
+ displays.  The display is based upon the PTC PT6961 LED driver IC. 
+ Since the driver was built based upon the IC datasheet, it should
+ be applicable to any other displays based upon the PT6961.
 
- All above text must be included in any redistribution.                                                           *****************************************************************/
+ Written by Steve Davidson (buzzdavidson)
+
+ Licensed under terms of BSD license; check license.txt for more
+ information.
+
+ All above text must be included in any redistribution.
+ *****************************************************************/
 
 #include <stdint.h>
 #include <avr/pgmspace.h>
@@ -31,7 +38,7 @@ const uint8_t OASIS_FULL_SPIN_DATA[] PROGMEM = {
 };
 
 /** Spinner type enumeration */
-typedef enum OasisSpinType { SPIN_NONE, SPIN_DIGIT, SPIN_FULL };
+enum OasisSpinType { SPIN_NONE, SPIN_DIGIT, SPIN_FULL };
   
 /**
   Specifically written to support Oasis TQFD-5465GGH-B  4-Digit LED displays,
