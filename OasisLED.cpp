@@ -9,7 +9,8 @@
  Licensed under terms of BSD license; check license.txt for more
  information.
 
- All above text must be included in any redistribution.                                                            *****************************************************************/
+ All above text must be included in any redistribution.
+ *****************************************************************/
 
 #include "OasisLED.h"
 #include <Arduino.h>
@@ -113,7 +114,7 @@ uint16_t _int10pow(uint16_t pow) {
   // built-in pow() method drags in floating point support and bloats library
   uint16_t rv = 1;
   uint8_t n = 1;
-  if (pow >= 0 && pow < 8) {
+  if (pow < 8) {
     while (n++ < pow) {
       rv *= 10;
     }
@@ -152,6 +153,8 @@ void OasisLED::spin() {
         for (int i = 0; i < 4; i++) {
           setDigitSegments(i, pgm_read_byte(OASIS_FULL_SPIN_DATA + (_spinPos * 4) + i));
         }
+        break;
+      default:
         break;
     }
     redraw();

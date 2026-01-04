@@ -1,9 +1,16 @@
-/******************************************************************                                                LED Driver implementation for Oasis TOFD-5465GGH-B 4-Digit LED                                                    displays.  The display is based upon the PTC PT6961 LED driver IC.                                                Since the driver was built based upon the IC datasheet, it should                                                 be applicable to any other displays based upon the PT6961.                                                        
- Written by Steve Davidson (buzzdavidson)                                                                            
- Licensed under terms of BSD license; check license.txt for more
- information.                                                                                                     
+/****************************************************************** 
+ LED Driver implementation for Oasis TOFD-5465GGH-B 4-Digit LED 
+ displays.  The display is based upon the PTC PT6961 LED driver IC. 
+ Since the driver was built based upon the IC datasheet, it should
+ be applicable to any other displays based upon the PT6961.
 
- All above text must be included in any redistribution.                                                           *****************************************************************/
+ Written by Steve Davidson (buzzdavidson)
+
+ Licensed under terms of BSD license; check license.txt for more
+ information.
+
+ All above text must be included in any redistribution.
+ *****************************************************************/
 
 #include <stdint.h>
 #include <avr/pgmspace.h>
@@ -12,10 +19,10 @@
 #define OASISLED_H
 
 /** Font data: Numeric chars '0' through 'F' */
-static uint8_t OASIS_FONT_DATA[] PROGMEM  = { 0x3f, 0x06, 0x5b, 0x4f, 0x66, 0x6d, 0x7d, 0x07, 0x7f, 0x6f, 0x77, 0x7c, 0x58, 0x5e, 0x79, 0x71 };
+const uint8_t OASIS_FONT_DATA[] PROGMEM  = { 0x3f, 0x06, 0x5b, 0x4f, 0x66, 0x6d, 0x7d, 0x07, 0x7f, 0x6f, 0x77, 0x7c, 0x58, 0x5e, 0x79, 0x71 };
 
 /** Spinner data for SPIN_FULL implementation.  This could be generated programmatically, but this is a simple first-pass implementation. */
-static uint8_t OASIS_FULL_SPIN_DATA[] PROGMEM = {  
+const uint8_t OASIS_FULL_SPIN_DATA[] PROGMEM = {  
   0x00, 0x00, 0x00, 0x01, 
   0x00, 0x00, 0x00, 0x02, 
   0x00, 0x00, 0x00, 0x04, 
@@ -31,7 +38,7 @@ static uint8_t OASIS_FULL_SPIN_DATA[] PROGMEM = {
 };
 
 /** Spinner type enumeration */
-typedef enum OasisSpinType { SPIN_NONE, SPIN_DIGIT, SPIN_FULL };
+enum OasisSpinType { SPIN_NONE, SPIN_DIGIT, SPIN_FULL };
   
 /**
   Specifically written to support Oasis TQFD-5465GGH-B  4-Digit LED displays,
